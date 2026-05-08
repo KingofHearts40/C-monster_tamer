@@ -28,13 +28,14 @@ typedef struct Attack{
     float chance_of_move_effect; // 0-100%
 }Attack;
 
-typedef enum MoveName{
+typedef enum AttackName{
+    NONE,
     FIRE_ATT,
     WATER_ATT,
     NORMAL_ATT,
     
     ATT_COUNT
-}MoveName;
+}AttackName;
 
 typedef struct Monster{
     char name[20];
@@ -46,11 +47,12 @@ typedef struct Monster{
     int exp;
     MonsterType monster_type;
     MonsterElement monster_element;
+    AttackName active_attacks[4];
 }Monster;
 
 Monster monster_list[MONSTER_KIND_COUNT] = {
     [DOG] = {.name = "dog", .HP = 100, .ATK = 20, .DEF = 16, .SPD = 20, .level = 1, 
-    .exp = 1, .monster_type = DOG, . monster_element = FIRE}
+    .exp = 1, .monster_type = DOG, . monster_element = FIRE, .active_attacks = {0}}
 };
 
 Attack attack_list[ATT_COUNT] ={
