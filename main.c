@@ -14,7 +14,7 @@ typedef enum MonsterElement{
 }MonsterElement;
 
 typedef enum MoveEffect{
-    NONE,
+    NO_EFFECT,
     SLEEP, 
     POISON,
     CONFUSION
@@ -29,7 +29,6 @@ typedef struct Attack{
 }Attack;
 
 typedef enum AttackName{
-    NONE,
     FIRE_ATT,
     WATER_ATT,
     NORMAL_ATT,
