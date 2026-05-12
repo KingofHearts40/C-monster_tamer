@@ -11,7 +11,9 @@ typedef enum MoveEffect{
 typedef enum MonsterElement{
     NORMAL,
     FIRE,
-    WATER, 
+    WATER,
+    GHOST,
+    PSYCHIC 
 }MonsterElement;
 
 typedef struct Attack{
@@ -22,68 +24,24 @@ typedef struct Attack{
     float chance_of_move_effect; // 0-100%
 }Attack;
 
-typedef enum AttackName{
-    FIRE_ATT,
-    WATER_ATT,
-    NORMAL_ATT,
+typedef enum Attack_Index{
+    FIRE_ATT_INDEX,
+    WATER_ATT_INDEX,
+    NORMAL_ATT_INDEX,
+    GHOST_ATT_INDEX,
+    PSYCHIC_ATT_INDEX,
     
-    ATT_COUNT,
-    NULL_ATT
-}AttackName;
+    ATT_COUNT_INDEX,
+    NULL_ATT_INDEX
+}Attack_Index;
+
+extern Attack attack_list[ATT_COUNT_INDEX];
 
 
-Attack attack_list[ATT_COUNT] ={
-    [FIRE_ATT] = {.name = "Fire Att", .attack_type = FIRE, .power = 60, .move_effect = NO_EFFECT, 
-        .chance_of_move_effect = 0},
-    [WATER_ATT]={.name = "Water Att", .attack_type = WATER, .power = 60, .move_effect = NO_EFFECT, 
-        .chance_of_move_effect = 0}
-    //todo, populate using enum MoveName as index and Attack struct for the stats
-};
-
-void display_attack_effect(Attack * atk){
-    char * temp_char;
-    switch(atk->move_effect){
-        case NO_EFFECT:
-        temp_char ="No effect\n";
-        break; 
-        case SLEEP:
-        temp_char = "Sleep effect\n";
-        break;
-        case CONFUSION:
-        temp_char = "Confusion\n";
-        break;
-    }
-
-    printf("Special effect: %s", temp_char);    
-}
-
-void display_attack_type(Attack *atk){
-    char * temp_char;
-    switch(atk->attack_type){
-        case NORMAL:
-        temp_char = "Normal Type Attack \n";
-        break;
-        case WATER:
-        temp_char = "Water Type Attack \n";
-        break;
-        case FIRE:
-        temp_char = "Fire Type Attack \n";
-        break;
-    }
-
-    printf(temp_char);
-}
-
-void print_attack_data(AttackName atk_name){
-    if(atk_name == NULL_ATT){
-        return;
-        //NULL_ATT is empty placeholder for when creature does not know all 4 attacks
-    }
-    printf("Attack Name: %s\n", attack_list[atk_name].name);
-    printf("Attack Power : %f \n", attack_list[atk_name].power);
-
-    display_attack_effect(&attack_list[atk_name]);
-    display_attack_type(&attack_list[atk_name]);
-}
+void display_attack_effect(Attack_Index atk_index);
+void display_attack_type(Attack_Index atk_index);
+char * display_attack_name(Attack_Index atk_index);
+float display_attack_power(Attack_Index atk_index);
+void print_attack_data(Attack_Index atk_index);
 
 #endif

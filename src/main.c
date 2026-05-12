@@ -10,7 +10,7 @@ int main(){
 
     srand(time(NULL));
 
-    Monster new_mon = create_monster(random_number_gen(1, 100), FIRE_DOG);
+    Monster new_mon = create_monster(random_number_gen(1, 1), FIRE_DOG);
     printf("how much experience to give to your new monster?\n");
     int exp;
     scanf("%d", &exp);
@@ -18,7 +18,7 @@ int main(){
     gain_exp(&new_mon, exp);
     level_up(&new_mon);
 
-    for(int i = 0; i < 4; i++){
+    for(int i = 0; i < MAX_KNOWN_ATTACKS; i++){
             print_attack_data(new_mon.active_attacks[i]);
     }
 
