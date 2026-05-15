@@ -1,2 +1,5 @@
 /.vscode
 /main.exe
+src/main.exe
+.gitignore
+

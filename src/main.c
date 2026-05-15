@@ -22,6 +22,8 @@ int main(){
             print_attack_data(new_mon.active_attacks[i]);
     }
 
+    print_monster_stats(&new_mon);
+
     return 0;
 }
 

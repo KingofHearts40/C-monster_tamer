@@ -16,6 +16,7 @@ Monster monster_list[MONSTER_KIND_COUNT] = {
     }
 };
 
+//prints the monster stats
 void print_monster_stats(Monster *m){
     printf("Name: %s \n", m->name);
     printf("level: %d\n", m->level);
@@ -97,8 +98,18 @@ void learn_new_move_at_current_level(Monster * m){
                     m->name, attack_list[atk_to_learn].name, m->name, MAX_KNOWN_ATTACKS);
                 printf("Do you want %s to forget a move? (Y/N)\n", m->name);
                 char choice;
-                scanf("%s", & choice);
+                scanf("%s", &choice);
                 //need to finish code here for if player says yes or no
+                if(choice == 'Y' || choice == 'y'){
+                    //code to give option which move to replace
+                }
+                else if(choice == 'N' || choice == 'n'){
+                    printf("%s did not learn move %s \n", m->name, attack_list[atk_to_learn].name);                    
+                }
+                else{
+                    printf("Choice not recognized, try again");
+                    //need to recall this part of the code, consider while loop
+                }
             }
 
         }
